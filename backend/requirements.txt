@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+pandas
+numpy
+scikit-learn
+xgboost
+joblib
+python-multipart
+# Optional: for clustering visualization or testing
+matplotlib
+seaborn

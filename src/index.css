@@ -1,0 +1,184 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 20% 7%;
+    --foreground: 210 20% 92%;
+
+    --card: 220 18% 10%;
+    --card-foreground: 210 20% 92%;
+
+    --popover: 220 18% 12%;
+    --popover-foreground: 210 20% 92%;
+
+    --primary: 38 92% 55%;
+    --primary-foreground: 220 20% 7%;
+
+    --secondary: 220 16% 16%;
+    --secondary-foreground: 210 20% 80%;
+
+    --muted: 220 14% 14%;
+    --muted-foreground: 215 12% 50%;
+
+    --accent: 38 70% 45%;
+    --accent-foreground: 220 20% 7%;
+
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 142 60% 45%;
+    --success-foreground: 142 60% 95%;
+
+    --warning: 38 92% 55%;
+    --warning-foreground: 38 92% 10%;
+
+    --danger: 0 72% 55%;
+    --danger-foreground: 0 0% 100%;
+
+    --severity-low: 142 60% 45%;
+    --severity-medium: 38 92% 55%;
+    --severity-high: 15 80% 55%;
+    --severity-fatal: 0 72% 55%;
+
+    --border: 220 14% 18%;
+    --input: 220 14% 18%;
+    --ring: 38 92% 55%;
+
+    --radius: 0.75rem;
+
+    --chart-1: 38 92% 55%;
+    --chart-2: 0 72% 55%;
+    --chart-3: 142 60% 45%;
+    --chart-4: 200 70% 50%;
+    --chart-5: 270 60% 55%;
+
+    --sidebar-background: 220 20% 5%;
+    --sidebar-foreground: 210 20% 80%;
+    --sidebar-primary: 38 92% 55%;
+    --sidebar-primary-foreground: 220 20% 7%;
+    --sidebar-accent: 220 16% 14%;
+    --sidebar-accent-foreground: 210 20% 80%;
+    --sidebar-border: 220 14% 15%;
+    --sidebar-ring: 38 92% 55%;
+
+    --font-heading: 'Space Grotesk', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Space Grotesk', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+@layer utilities {
+  .glow-amber {
+    box-shadow: 0 0 20px -5px hsl(var(--primary) / 0.3), 0 0 40px -10px hsl(var(--primary) / 0.15);
+  }
+
+  .glow-red {
+    box-shadow: 0 0 20px -5px hsl(var(--destructive) / 0.3);
+  }
+
+  .glow-green {
+    box-shadow: 0 0 20px -5px hsl(var(--success) / 0.3);
+  }
+
+  .glass-panel {
+    @apply bg-card/80 backdrop-blur-xl border border-border/50;
+  }
+
+  .stat-gradient {
+    background: linear-gradient(135deg, hsl(var(--card)), hsl(var(--secondary)));
+  }
+
+  .danger-gradient {
+    background: linear-gradient(135deg, hsl(var(--destructive) / 0.15), hsl(var(--card)));
+  }
+
+  .success-gradient {
+    background: linear-gradient(135deg, hsl(var(--success) / 0.15), hsl(var(--card)));
+  }
+
+  .pulse-dot {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { opacity: 0.6; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.2); }
+  }
+
+  .grid-pattern {
+    background-image: 
+      linear-gradient(hsl(var(--border) / 0.3) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--border) / 0.3) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+}
+
+/* Leaflet overrides */
+.leaflet-container {
+  background: hsl(var(--background)) !important;
+  border-radius: var(--radius);
+}
+
+.leaflet-tile-pane {
+  /* CartoDB Dark Matter handles dark mode naturally */
+}
+
+.leaflet-control-zoom a {
+  background: hsl(var(--card)) !important;
+  color: hsl(var(--foreground)) !important;
+  border-color: hsl(var(--border)) !important;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--border));
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground));
+}
+
+.glowing-hotspot {
+  animation: pulse-hotspot 2s infinite alternate ease-in-out;
+}
+
+@keyframes pulse-hotspot {
+  from {
+    opacity: 0.5;
+    stroke-width: 1px;
+    filter: drop-shadow(0 0 4px currentColor);
+  }
+  to {
+    opacity: 1;
+    stroke-width: 3px;
+    filter: drop-shadow(0 0 10px currentColor);
+  }
+}
